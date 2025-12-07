@@ -1,99 +1,140 @@
-import React, { useContext } from 'react'
-import './Main.css'
-import {assets} from '../../assets/assets/assets'
-import { Context } from '../../context/context'
+import React, { useContext, useState } from "react";
+import "./Main.css";
+import { Context } from "../../context/context";
+import { assets } from "../../assets/assets/assets";
 
 const Main = () => {
+  const {
+    showResult,
+    onSent,
+    recentPrompt,
+    loading,
+    resultData,
+    input,
+    setInput,
+    handleKeyPress,
+    games, // coming from context.jsx
+  } = useContext(Context);
 
-    const {showResult,
-        setprevPrompts,
-        onSent,
-        recentPrompt,
-        loading,
-        resultData,
-        input,
-        setInput,
-        prevPrompts,
-        handleKeyPress} = useContext(Context)
+  // just to remember which game got feedback
+  const [feedbackDone, setFeedbackDone] = useState({});
+
+  const sendFeedback = async (game, rating, idx) => {
+    try {
+      await fetch("http://127.0.0.1:8000/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_id: "demo-user",
+          appid: game.appid || 0,
+          rating,
+          comment: rating >= 4 ? "Good recommendation" : "Not relevant",
+        }),
+      });
+      // mark this card as done
+      setFeedbackDone((prev) => ({ ...prev, [idx]: true }));
+    } catch (err) {
+      console.error("feedback failed", err);
+    }
+  };
+
   return (
-      <div className="main">
-          <div className="nav">
-              <p>Gemini</p>
-              <img src={assets.user_icon} alt="" />
+    <div className="main">
+      {/* your simple top bar */}
+      <div className="nav">
+        <div className="profile">
+          <img src={assets.user_icon} alt="User" />
+        </div>
+      </div>
+
+      <div className="main-container">
+        {!showResult ? (
+          <div className="empty-state">
+            <h1>Welcome 👋</h1>
+            <p>Ask for game recommendations or explore trending titles.</p>
           </div>
-
-          <div className="main-container">
-              
-              {!showResult
-                  ?
-                  <>
-                  <div className="greet">
-                  <p><span>Hello, Jino</span></p>
-                  <p>How can I help you today?</p>
+        ) : (
+          <div className="result">
+            <div className="result-title">
+              <div className="profile-sm">
+                <img src={assets.user_icon} alt="user" />
               </div>
+              <p>{recentPrompt}</p>
+            </div>
 
-              <div className="cards">
-                  <div className="card">
-                      <p>The author's name</p>
-                      <img src={assets.compass_icon} alt="" />
-                  </div>
+            <div className="result-data">
+              {loading ? (
+                <div className="loader">
+                  <hr />
+                  <hr />
+                  <hr />
+                </div>
+              ) : (
+                <>
+                  {/* this is your normal AI text */}
+                  <p dangerouslySetInnerHTML={{ __html: resultData }}></p>
 
-                  <div className="card">
-                      <p>What does the author do</p>
-                      <img src={assets.bulb_icon} alt="" />
-                  </div>
+                  {/* and here we show the games from backend */}
+                  {games && games.length > 0 && (
+                    <div className="game-results" style={{ marginTop: "1rem" }}>
+                      <h3>Recommended games</h3>
+                      <div className="game-cards">
+                        {games.map((g, idx) => (
+                          <div key={idx} className="game-card">
+                            <h4>{g.title}</h4>
+                            {g.reason && <p>{g.reason}</p>}
+                            {g.tags && g.tags.length > 0 && (
+                              <p className="game-tags">{g.tags.join(", ")}</p>
+                            )}
 
-                  <div className="card">
-                      <p>What is lisp</p>
-                      <img src={assets.message_icon} alt="" />
-                  </div>
-
-                  <div className="card">
-                      <p>Describe Paul's life</p>
-                      <img src={assets.code_icon} alt="" />
-                  </div>
-              </div>
-                  </>
-                  : <div className="result">
-                      <div className="result-title">
-                          <img src={assets.user_icon} alt="" />
-                          <p>{recentPrompt}</p>
-                      </div>
-
-                      <div className="result-data">
-                          <img src={assets.gemini_icon} alt="" />
-                          {loading
-                              ? <div className="loader">
-                                  <hr></hr>
-                                  <hr></hr>
-                                  <hr></hr>
+                            <div className="feedback-actions">
+                              {!feedbackDone[idx] ? (
+                                <>
+                                  <button onClick={() => sendFeedback(g, 5, idx)}>
+                                    👍
+                                  </button>
+                                  <button onClick={() => sendFeedback(g, 1, idx)}>
+                                    👎
+                                  </button>
+                                </>
+                              ) : (
+                                <span className="feedback-done">
+                                  Thanks for the feedback ❤️
+                                </span>
+                              )}
                             </div>
-                              : <p dangerouslySetInnerHTML={{ __html: resultData }}></p>
-                          }
-                          
+                          </div>
+                        ))}
                       </div>
-                  </div>
-              }
-
-              <div className="main-bottom">
-                  
-                  <div className="search-box">
-                      <input onChange={(e) => setInput(e.target.value)} onKeyUp={handleKeyPress}  value={input} type="text" placeholder='Enter a prompt here' />
-                  <div>
-                          {input ? <img onClick={() => onSent()} src={assets.send_icon} alt="" /> : null}
-                  </div>
-                  </div>
-              
-              <p className="bottom-info">
-                  Gemini may display inaccurate info, including about people, so double-check its responses.
-                  </p>
-              </div>
-              
-
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
           </div>
+        )}
 
+        {/* bottom input stays as you had it */}
+        <div className="main-bottom">
+          <div className="search-box">
+            <input
+              onChange={(e) => setInput(e.target.value)}
+              onKeyUp={handleKeyPress}
+              value={input}
+              type="text"
+              placeholder="Type your prompt here..."
+            />
+            {input ? (
+              <img onClick={() => onSent()} src={assets.send_icon} alt="Send" className="send-btn" />
+            ) : null}
+          </div>
+          <p className="bottom-info">
+            Note: AI recommendations may vary — verify game details independently.
+          </p>
+        </div>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default Main
+export default Main;

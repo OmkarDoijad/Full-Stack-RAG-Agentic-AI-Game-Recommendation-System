@@ -1,0 +1,15 @@
+services:
+  game-db:
+    image: ankane/pgvector:v0.5.1
+    container_name: game_db_pgvector
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: game_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - game_db_data:/var/lib/postgresql/data
+
+volumes:
+  game_db_data:

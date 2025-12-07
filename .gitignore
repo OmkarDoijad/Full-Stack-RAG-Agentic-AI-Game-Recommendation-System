@@ -179,3 +179,11 @@ tags
 
 # wandb
 wandb
+
+venv/
+node_modules/
+.env
+__pycache__/
+*.sqlite3
+*.pyc
+.DS_Store

@@ -1,175 +1,219 @@
 .main {
-    flex: 1;
-    min-height: 100vh;
-    padding-bottom: 15vh;
-    position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #333;
+  height: 100vh;
 }
 
-.main .nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 22px;
-    padding: 20px;
-    color: #585858;
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 15px 25px;
+  border-bottom: 1px solid #f0f0f0;
 }
 
-.main .nav img{
-    width: 40px;
-    border-radius: 50px;
+/* Profile icon styling */
+.profile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #eaeaea;
+  padding: 4px;
+  cursor: pointer;
 }
 
+.profile-sm img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #eaeaea;
+  padding: 3px;
+}
+
+/* Main content area */
 .main-container {
-    max-width: 900px;
-    margin: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-.main .greet {
-    margin: 50px 0px;
-    font-size: 56px;
-    color: #c4c7c5;
-    font-weight: 500;
-    padding: 20px;
+.empty-state {
+  text-align: center;
 }
 
-.main .greet span {
-    background: -webkit-linear-gradient(16deg, #4b9eff, #ff5546);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.empty-state h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(to right, #007bff, #00b4d8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.main .cards {
-    display: flex;
-    gap: 15px;
-    padding: 20px;
-}
-
-.main .card {
-    height: 200px;
-    padding: 15px;
-    background-color: #f0f4f9;
-    border-radius: 10px;
-    position: relative; 
-    flex: 1;  
-}
-
-.main .card img {
-    width: 35px;
-    padding: 5px;
-    position: absolute;
-    background-color: white;
-    border-radius: 20px;
-    right: 10px;
-    bottom: 10px;
-}
-
-.main .card p{
-    color: #585858;
-    font-size: 17px;
-}
-
-.main .card:hover{
-    background-color: #dfe4ea;
-}
-
-.main-bottom {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    max-width: 900px;
-    padding: 0px 20px;
-    margin: auto;
-}
-
-.search-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    background-color: #f0f4f9;
-    padding: 10px 20px;
-    border-radius: 50px;
-}
-
-.search-box img{
-    width: 24px;
-    cursor: pointer;
-}
-
-.search-box input{
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    padding: 8px;
-    font-size: 18px;
-}
-
-.main .bottom-info {
-    font-size: 13px;
-    margin: 15px auto;
-    text-align: center;
-    font-weight: 300;
+.empty-state p {
+  color: #555;
+  margin-top: 10px;
+  font-size: 1.1rem;
 }
 
 .result {
-    padding: 0px 5%;
-    max-height: 70vh;
-    overflow-y: scroll;
-}
-
-.result::-webkit-scrollbar{
-    display: none;
+  width: 70%;
+  max-width: 700px;
 }
 
 .result-title {
-    margin: 40px 0px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.result img {
-    width: 40px;
-    border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  margin-bottom: 1rem;
 }
 
 .result-data {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+  background: #f9f9f9;
+  padding: 1rem;
+  border-radius: 10px;
 }
 
-.result-data p{
-    font-size: 17px;
-    font-weight: 300;
-    line-height: 1.8;
+/* Input area */
+.main-bottom {
+  margin-bottom: 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.loader {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f5f5f5;
+  border-radius: 30px;
+  padding: 10px 15px;
+  width: 60%;
+  margin: 0 auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.loader hr {
-    border-radius: 4px;
-    border: none;
-    background-color: #f6f7f8;
-    background: linear-gradient(to right, #9ed7ff, #ffffff, #9ed7ff);
-    background-size: 800px 50px;
-    height: 20px;
-    animation: loader 3s infinite linear;
+.search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1rem;
 }
 
-@keyframes loader {
-    0% {
-        background-position: -800px 0px;
-    }
-
-    100% {
-        background-position: 800px 0px;
-    }
+.send-btn {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
 }
 
+.bottom-info {
+  text-align: center;
+  color: #999;
+  font-size: 0.8rem;
+  margin-top: 10px;
+}
+
+.game-results {
+  margin-top: 1rem;
+}
+
+.game-cards {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.game-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 0.6rem;
+  padding: 0.75rem;
+}
+
+.game-card h4 {
+  margin-bottom: 0.25rem;
+}
+
+.game-tags {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+.feedback-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.feedback-actions button {
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.4rem;
+  padding: 0.25rem 0.55rem;
+  cursor: pointer;
+}
+
+.feedback-actions button:hover {
+  background: #e5e7eb;
+}
+
+.feedback-actions {
+  margin-top: 5px;
+  display: flex;
+  gap: 8px;
+}
+
+.feedback-actions button {
+  background: #f0f0f0;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.feedback-done {
+  color: #16a34a;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+.game-cards {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.game-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 0.6rem;
+  padding: 0.75rem;
+}
+
+.feedback-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.feedback-actions button {
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.4rem;
+  padding: 0.25rem 0.55rem;
+  cursor: pointer;
+}
+
+.feedback-done {
+  font-size: 0.75rem;
+  color: #16a34a;
+}

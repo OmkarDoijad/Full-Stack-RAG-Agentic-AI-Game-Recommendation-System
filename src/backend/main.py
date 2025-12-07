@@ -5,8 +5,8 @@ import torch
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from llama_index.core import Settings, SimpleDirectoryReader, VectorStoreIndex
-from llama_index.embeddings.huggingface import HuggingFaceEmbedding
-from llama_index.llms.huggingface import HuggingFaceLLM
+#from llama_index.embeddings.huggingface import HuggingFaceEmbedding
+#from llama_index.llms.huggingface import HuggingFaceLLM
 from loguru import logger
 from transformers import (
     BitsAndBytesConfig,
